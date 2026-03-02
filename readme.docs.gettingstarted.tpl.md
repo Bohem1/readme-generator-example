@@ -43,7 +43,7 @@ Dette er et terraform koderepo for {{ repo }} for automatisert deployment til en
 
 ## Komme i gang
 
-Under er det beskrevet to vanlige måter å arbeide med koden, Lokal utvikling og arbeide via GitHub Codespaces.
+Under er det beskrevet to vanlige måter å arbeide med koden, Lokal utvikling og arbeide via GitHub Codespaces. Ikke alle team kommer til å arbeide med Codespaces som standard.
 
 ### Lokal utvikling
 
@@ -51,7 +51,9 @@ For å kunne arbeide med koden er det nødvendig å ha `git` installert lokalt p
 
 #### 1. Klone repository
 
-Naviger til en katalog hvor du administrerer koden repoene dine, i dette eksempelet bruker vi `git:` som drive. Dette er mappet i PowerShell ved å opprette en ny PSDrive som peker til hvor git rotkatalogen er (sjekk `Get-Help New-PSDrive -Examples` for mer info)
+Naviger til en katalog hvor du administrerer koden repoene dine.
+
+I dette eksempelet bruker vi `git:` som drive. Dette er mappet i PowerShell ved å opprette en ny PSDrive som peker til hvor git rotkatalogen er (sjekk `Get-Help New-PSDrive -Examples` for mer info)
 
 ```pwsh
 New-PSDrive -Name git -PSProvider FileSystem -Root ~/git
@@ -81,7 +83,7 @@ Dette vil trigge kjøring av en ci-{{ env }} pipeline før merging til main.
 
 #### 3. Opprett en Pull Request
 
-Opprett en Pull Request, enten via GitHub UI, vscode integrasnon, lokalt installert gh cli.
+Opprett en Pull Request, enten via GitHub UI, vscode integrasjon, GitHub Desktop, lokalt installert GitHub CLI. Det er flere muligheter her.
 
 Beskriv hva PR løser og få denne merget til main og deployet til produksjon.
 
@@ -89,9 +91,13 @@ Prosessen for kodebehandling og deployment kan variere pr team og blir derfor ik
 
 #### 4. Slett brancher som er merget
 
+Det er viktig å holde orden i eget hus. Når det er flere som arbeider med brancher er det god hygiene å slette unna gamle brancher som er merget og ikke lenger er aktive.
+
+I GitHub settes det opp en policy som automatisk sletter branchene som blir merget. Sørg for at du sletter lokale brancher som er merget.
+
 ### GitHub Codespaces
 
-Dersom man benytter GitHub Codespaces har man ikek behov for lokalt installert git for at dette skal fungere. Codespaces fungerer direkte i GitHub UI, eller ved å benytte VSCode og en extension for Remote Development.
+Dersom man benytter GitHub Codespaces har man ikke behov for lokalt installert git for å utvikle kode, det ligger i codespace konfigurajsonen. Codespaces fungerer direkte i GitHub UI, eller ved å benytte VSCode og en extension for Remote Development (dersom man benytter vscode installert lokalt er det vanlig å ha git installert lokalt uansett).
 
 #### 1. Opprett et codespace
 
