@@ -11,12 +11,21 @@ Dette er et terraform koderepo for {{ repo }} for automatisert deployment til en
 
 ```yml
 .
+├─ .config/
+│  ├─ .GitVersion.yml     ## GitVersion configuration
+│  └─ .terraform-docs.yml ## Terraform-docs configuration
+├─ .devcontainer/
+│  └─ devcontainer.json   ## devcontainer standard konfigurasjon
 ├─ .github/
 │  └─ workflows/          ## github actions
 │     └─ ci-{{ env }}.yml ## continous integration pipeline
 │     └─ cd-{{ env }}.yml ## continous deploymnet pipeline
 │     └─ util.yml         ## utility pipeline
+├─ .vscode/               ## Konfigurasjonsfiler for vscode
 ├─ docs/                  ## dokumentasjon legges her
+│  ├─ gettingstarted.md   ## kom i gang informasjon ( <-- Denne filen )
+│  ├─ pipeline.md         ## informasjon om default pipelines
+│  └─ terraform.md        ## informasjon om terraform oppsett
 ├─ examples/              ## funksjonelle eksempler på koden legges her
 │  └─ simple/
 │     └─ main.tf          ## funksjonelt eksempel på bruk
@@ -29,7 +38,7 @@ Dette er et terraform koderepo for {{ repo }} for automatisert deployment til en
 ├─ outputs.tf             ## iac
 ├─ variables.tf           ## iac
 ├─ versions.tf            ## iac
-└─ README.md              ## repo readme (denne filen)
+└─ README.md              ## repo readme
 ```
 
 ## Komme i gang
@@ -48,8 +57,11 @@ Naviger til en katalog hvor du administrerer koden repoene dine, i dette eksempe
 New-PSDrive -Name git -PSProvider FileSystem -Root ~/git
 
 cd git:
-git clone https://github.com/Skyplattformen/{{ repo }}.git
+git clone https://github.com/{{ githubowner }}/{{ repo }}.git
 cd {{ repo }}
+
+# Start vscode i denne katalogen
+code .
 ```
 
 Denne kommandoen vil opprette en klone av repoet i `git:/{{ repo }}`

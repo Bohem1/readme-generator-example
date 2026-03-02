@@ -14,6 +14,8 @@ Dette er et terraform koderepo for {{ repo }} for automatisert deployment til en
 ├─ .config/
 │  ├─ .GitVersion.yml       ## GitVersion configuration
 │  └─ .terraform-docs.yml   ## Terraform-docs configuration
+├─ .devcontainer/
+│  └─ devcontainer.json     ## devcontainer standard konfigurasjon
 ├─ .github/
 │  └─ workflows/            ## github actions
 │     ├─ ci-{{ environment }}.yml     ## continous integration pipeline
@@ -21,10 +23,9 @@ Dette er et terraform koderepo for {{ repo }} for automatisert deployment til en
 │     └─ util.yml           ## utility pipeline
 ├─ .vscode/                 ## Konfigurasjonsfiler for VSCode ligger her
 ├─ docs/                    ## ytterligere dokumentasjon legges her
-│  ├─ readme.md             ## generell oversikt (<-- Denne filen)
-│  ├─ readme.codespaces.md  ## informasjon om bruk av codespaces
-│  ├─ readme.pipeline.md    ## informasjon om default pipelines
-│  └─ readme.terraform.md   ## informasjon om terraform oppsett
+│  ├─ gettingstarted.md     ## kom i gang informasjon
+│  ├─ pipeline.md           ## informasjon om default pipelines
+│  └─ terraform.md          ## informasjon om terraform oppsett
 ├─ examples/                ## funksjonelle eksempler på koden legges her
 │  └─ simple/
 │     └─ main.tf            ##  funksjonelt eksempel på bruk
@@ -36,7 +37,7 @@ Dette er et terraform koderepo for {{ repo }} for automatisert deployment til en
 ├─ outputs.tf             ## iac
 ├─ variables.tf           ## iac
 ├─ versions.tf            ## iac
-└─ README.md              ## repo readme (denne filen)
+└─ README.md              ## repo readme ( <-- denne filen)
 ```
 
 Version 2 av repo oppsettet
@@ -44,8 +45,10 @@ Version 2 av repo oppsettet
 ```php
 .
 ├─ .config/
-│  ├─ .GitVersion.yml.      ## GitVersion configuration
+│  ├─ .GitVersion.yml       ## GitVersion configuration
 │  └─ .terraform-docs.yml   ## Terraform-docs configuration
+├─ .devcontainer/
+│  └─ devcontainer.json     ## devcontainer standard konfigurasjon
 ├─ .github/
 │  └─ workflows/            ## github actions
 │     ├─ ci-{{ environment }}.yml     ## continous integration pipeline
@@ -53,15 +56,9 @@ Version 2 av repo oppsettet
 │     └─ util.yml           ## utility pipeline
 ├─ .vscode/                 ## Konfigurasjonsfiler for VSCode ligger her
 ├─ docs/                    ## ytterligere dokumentasjon legges her
-│  ├─ readme.md             ## generell oversikt (<-- Denne filen)
-│  ├─ readme.codespaces.md  ## informasjon om bruk av codespaces
-│  ├─ readme.pipeline.md    ## informasjon om default pipelines
-│  └─ readme.terraform.md   ## informasjon om terraform oppsett
-├─ environments/            ## Denne strukturen kan man opprette ved behov
-│  └─ {{ environment }}/    ## Gjenbruk godkjente miljønavn
-│     ├─ main.tf            ## hovedkonfigurasjon for terraform modulen
-│     ├─ ...                ## andre tf filer
-│     └─ readme.md          ## dokumentasjon om denne konfigurasjonen
+│  ├─ gettingstarted.md     ## kom i gang informasjon
+│  ├─ pipeline.md           ## informasjon om default pipelines
+│  └─ terraform.md          ## informasjon om terraform oppsett
 ├─ examples/                ## funksjonelle eksempler på koden legges her
 │  └─ simple/
 │     └─ main.tf            ##  funksjonelt eksempel på bruk
@@ -73,7 +70,7 @@ Version 2 av repo oppsettet
 ├─ outputs.tf               ## iac
 ├─ variables.tf             ## iac
 ├─ versions.tf              ## iac
-└─ README.md                ## repo readme (denne filen)
+└─ README.md                ## repo readme ( <-- denne filen)
 ```
 
 ## Komme i gang
@@ -92,6 +89,8 @@ New-PSDrive -Name git -PSProvider FileSystem -Root ~/git
 cd git:
 git clone https://github.com/{{ githubowner }}/{{ repo }}.git
 cd {{ repo }}
+# Start vscode i denne katalogen
+code .
 ```
 
 Denne kommandoen vil opprette en klone av repoet i `git:/{{ repo }}`

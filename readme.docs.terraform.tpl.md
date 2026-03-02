@@ -3,8 +3,10 @@
 ```yml
 .
 ├─ .config/
-│  ├─ .GitVersion.yml.      ## GitVersion configuration
+│  ├─ .GitVersion.yml       ## GitVersion configuration
 │  └─ .terraform-docs.yml   ## Terraform-docs configuration
+├─ .devcontainer/
+│  └─ devcontainer.json     ## devcontainer standard konfigurasjon
 ├─ .github/
 │  └─ workflows/            ## github actions
 │     ├─ ci-{{ environment }}.yml     ## continous integration pipeline
@@ -12,15 +14,9 @@
 │     └─ util.yml           ## utility pipeline
 ├─ .vscode/                 ## Konfigurasjonsfiler for VSCode ligger her
 ├─ docs/                    ## ytterligere dokumentasjon legges her
-│  ├─ readme.md             ## generell oversikt (<-- Denne filen)
-│  ├─ readme.codespaces.md  ## informasjon om bruk av codespaces
-│  ├─ readme.pipeline.md    ## informasjon om default pipelines
-│  └─ readme.terraform.md   ## informasjon om terraform oppsett
-├─ environments/            ## Denne strukturen kan man opprette ved behov
-│  └─ {{ environment }}/    ## Gjenbruk godkjente miljønavn
-│     ├─ main.tf            ## hovedkonfigurasjon for terraform modulen
-│     ├─ ...                ## andre tf filer
-│     └─ readme.md          ## dokumentasjon om denne konfigurasjonen
+│  ├─ gettingstarted.md     ## kom i gang informasjon
+│  ├─ pipeline.md           ## informasjon om default pipelines
+│  └─ terraform.md          ## informasjon om terraform oppsett ( <-- denne filen )
 ├─ examples/                ## funksjonelle eksempler på koden legges her
 │  └─ simple/
 │     └─ main.tf            ##  funksjonelt eksempel på bruk
@@ -125,18 +121,12 @@ Etter hvert som man ser behovet for å kunne ha større forskjeller mellom et UT
 I større konfigurasjoner kan det være naturlig å dele koden sin inn i en miljøspesifikk struktur. Opprett katalogen `./environments` og opprett egne ktaloger for miljøene man har under denne. Dupliser koden fra roten av repoet inn i hver av disse katalogene. Tilpass koden til hvert miljø slik at den gjenspeiler den konfigurasjonen som er nødvendig.
 
 ```yml
-.
-├─ environments/
-│  ├─ fou/
-│  │  └─ main.tf, readme.md (versions.tf, variables.tf, outputs,tf)
-│  ├─ atm/
-│  │  └─ main.tf, readme.md (versions.tf, variables.tf, outputs,tf)
-│  └─ prod/
-│     └─ main.tf, readme.me (versions.tf, variables.tf, outputs,tf)
-├─ examples/                ## funksjonelle eksempler på koden legges her
-│  └─ simple/
-│     └─ main.tf            ##  funksjonelt eksempel på bruk
-├─ ....
+├─ docs/
+├─ environments/            ## Denne strukturen kan man opprette ved behov
+│  └─ {{ environment }}/    ## Gjenbruk godkjente miljønavn
+│     ├─ main.tf            ## hovedkonfigurasjon for terraform modulen
+│     ├─ ...                ## andre tf filer
+│     └─ readme.md          ## dokumentasjon om denne konfigurasjonen
 ```
 
 For å støtte en slik struktur i koden må man endre på [pipeline konfigurasjonen](./readme-pipeline.md) slik at terraform konfigurasjonen blir lest fra riktig katalog for riktig miljø.
