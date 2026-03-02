@@ -44,5 +44,5 @@ For å støtte en slik struktur i koden må man endre på pipeline konfigurasjon
 
 Dette kan man gjøre på to måter
 
-- endre verdien i `working-directory` i stegene i github actions
+- endre verdien i `working-directory=./environmnets/{{ env }}` i stegene i github actions
 - benytte terraform argumentet `-chdir=./environmnets/{{ env }}` i de samme stegene
